@@ -4,8 +4,8 @@ type HealthRepository interface {
 	GetStatus() string
 }
 
-type InMemoryHelathRepository struct{}
+type InMemoryHealthRepository struct{}
 
-func (r *InMemoryHelathRepository) GetStatus() string {
+func (r *InMemoryHealthRepository) GetStatus() string {
 	return "healthy"
 }
