@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"strings"
 	"sync"
 )
 
@@ -69,7 +70,7 @@ func (r *InMemoryTaskRepository) Update(id int, updated Task) (Task, error) {
 	for i, task := range r.tasks {
 		if task.ID == id {
 			updated.ID = id
-			if updated.Title == "" {
+			if strings.TrimSpace(updated.Title) == "" {
 				return Task{}, errors.New("title is required")
 			}
 			if updated.Status == "" {
